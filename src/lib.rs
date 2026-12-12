@@ -39,7 +39,7 @@ use url::Url;
 use ruffle_common::duration::FloatDuration;
 use ruffle_core::{
     backend::navigator::OwnedFuture,
-    events::{LogicalKey, MouseButton, PlayerEvent},
+    events::{LogicalKey, MouseButton, NamedKey, PlayerEvent, TextControlCode},
     tag_utils::SwfMovieData,
     Player, PlayerBuilder, ViewportDimensions,
 };
@@ -503,6 +503,18 @@ async fn run(app: AndroidApp) {
                         // TODO: Add shift/capslock and pass in uppercase characters accordingly
                         if let LogicalKey::Character(c) = key_descriptor.logical_key {
                             let event = PlayerEvent::TextInput { codepoint: c };
+                            player.player.lock().unwrap().handle_event(event);
+                        }
+
+                        // Apagar: os campos de texto do Flash recebem o backspace
+                        // como um comando de controlo de texto, não como um caractere.
+                        if matches!(
+                            key_descriptor.logical_key,
+                            LogicalKey::Named(NamedKey::Backspace)
+                        ) {
+                            let event = PlayerEvent::TextControl {
+                                code: TextControlCode::Backspace,
+                            };
                             player.player.lock().unwrap().handle_event(event);
                         }
                     }
