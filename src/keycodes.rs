@@ -355,6 +355,16 @@ pub fn key_tag_to_key_descriptor(tag: &str) -> Option<KeyDescriptor> {
             logical_key: LogicalKey::Named(NamedKey::ArrowRight),
             key_location: KeyLocation::Standard,
         }),
+        "COMMA" => Some(KeyDescriptor {
+            physical_key: PhysicalKey::Comma,
+            logical_key: LogicalKey::Character(','),
+            key_location: KeyLocation::Standard,
+        }),
+        "PERIOD" => Some(KeyDescriptor {
+            physical_key: PhysicalKey::Period,
+            logical_key: LogicalKey::Character('.'),
+            key_location: KeyLocation::Standard,
+        }),
         "SPACE" => Some(KeyDescriptor {
             physical_key: PhysicalKey::Space,
             logical_key: LogicalKey::Character(' '),
