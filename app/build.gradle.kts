@@ -22,7 +22,7 @@ android {
     compileSdkMinor = 2
 
     defaultConfig {
-        applicationId = "rs.ruffle"
+        applicationId = "rs.ruffle.coxi"
         minSdk = 26
         targetSdk = 37
         versionCode = 261207
