@@ -365,6 +365,11 @@ pub fn key_tag_to_key_descriptor(tag: &str) -> Option<KeyDescriptor> {
             logical_key: LogicalKey::Character('.'),
             key_location: KeyLocation::Standard,
         }),
+        "BACKSPACE" => Some(KeyDescriptor {
+            physical_key: PhysicalKey::Backspace,
+            logical_key: LogicalKey::Named(NamedKey::Backspace),
+            key_location: KeyLocation::Standard,
+        }),
         "SPACE" => Some(KeyDescriptor {
             physical_key: PhysicalKey::Space,
             logical_key: LogicalKey::Character(' '),
