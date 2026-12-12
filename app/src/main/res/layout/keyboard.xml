@@ -337,6 +337,14 @@
                 android:layout_weight="1"
                 android:tag="M"
                 android:text="M" />
+
+            <Button
+                android:id="@+id/button_backspace"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="2"
+                android:tag="BACKSPACE"
+                android:text="⌫" />
         </LinearLayout>
 
         <LinearLayout
