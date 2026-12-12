@@ -361,6 +361,22 @@
                 android:text="ALT" />
 
             <Button
+                android:id="@+id/button_comma"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:tag="COMMA"
+                android:text="," />
+
+            <Button
+                android:id="@+id/button_period"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:tag="PERIOD"
+                android:text="." />
+
+            <Button
                 android:id="@+id/button_space"
                 android:layout_width="150dp"
                 android:layout_height="wrap_content"
