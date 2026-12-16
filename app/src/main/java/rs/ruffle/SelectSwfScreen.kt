@@ -5,8 +5,10 @@ import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -21,6 +23,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -35,31 +38,59 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import rs.ruffle.ui.theme.RuffleTheme
 import rs.ruffle.ui.theme.SLIGHTLY_DEEMPHASIZED_ALPHA
 
 @Composable
 fun BrandBar() {
-    Image(
-        painter = painterResource(id = R.drawable.minha_foto),
-        contentDescription = stringResource(id = R.string.logo_description),
-        contentScale = ContentScale.Crop,
-        modifier = Modifier
-            .wrapContentSize(align = Alignment.Center)
-            .padding(vertical = 40.dp)
-            .size(170.dp)
-            .clip(CircleShape)
-            .border(3.dp, Color(0xFFFFAD33), CircleShape)
-    )
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Box(
+            modifier = Modifier
+                .size(280.dp)
+                .background(
+                    Brush.radialGradient(listOf(Color(0x802F6BFF), Color.Transparent)),
+                    CircleShape
+                ),
+            contentAlignment = Alignment.Center
+        ) {
+            Image(
+                painter = painterResource(id = R.drawable.minha_foto),
+                contentDescription = stringResource(id = R.string.logo_description),
+                contentScale = ContentScale.Crop,
+                modifier = Modifier
+                    .size(170.dp)
+                    .clip(CircleShape)
+                    .border(3.dp, Color(0xFF3C82FF), CircleShape)
+            )
+        }
+        Text(
+            text = stringResource(id = R.string.brand_title),
+            color = Color.White,
+            fontSize = 30.sp,
+            fontWeight = FontWeight.Bold,
+            letterSpacing = 4.sp
+        )
+        Text(
+            text = stringResource(id = R.string.brand_subtitle),
+            modifier = Modifier.padding(top = 4.dp, bottom = 4.dp),
+            color = Color(0xFF6EA5FF)
+        )
+    }
 }
 
 @Composable
@@ -74,8 +105,11 @@ fun SelectSwfScreen(openSwf: (uri: Uri) -> Unit) {
     Scaffold { innerPadding ->
         Column(
             modifier = Modifier
-                .padding(innerPadding)
-                .fillMaxSize(),
+                .fillMaxSize()
+                .background(
+                    Brush.verticalGradient(listOf(Color(0xFF040710), Color(0xFF091634)))
+                )
+                .padding(innerPadding),
             verticalArrangement = Arrangement.Center
         ) {
             Column(
@@ -189,6 +223,7 @@ fun PickSwfButton(onSelect: (uri: Uri) -> Unit) {
     }
 
     OutlinedButton(
+        colors = ButtonDefaults.outlinedButtonColors(contentColor = Color(0xFFAFC8FF)),
         onClick = {
             launcher.launch(
                 // Ideally "application/x-shockwave-flash" would be
