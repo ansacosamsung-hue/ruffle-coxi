@@ -1,0 +1,9 @@
+<resources>
+    <string name="logo_description">A minha foto</string>
+    <string name="or">ou</string>
+    <string name="open_url">Abrir URL</string>
+    <string name="select_a_swf">Escolher um SWF</string>
+    <string name="url">URL</string>
+    <string name="work_in_progress_warning">Esta app está em desenvolvimento. Algumas funções podem faltar!</string>
+    <string name="brand_subtitle">o teu player de Flash</string>
+</resources>
