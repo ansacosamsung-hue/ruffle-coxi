@@ -1,5 +1,6 @@
 package rs.ruffle.ui.theme
 
+import android.app.Activity
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
@@ -9,8 +10,11 @@ import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
+import androidx.core.view.WindowCompat
 
 const val STRONGLY_DEEMPHASIZED_ALPHA = 0.6f
 const val SLIGHTLY_DEEMPHASIZED_ALPHA = 0.87f
@@ -243,6 +247,30 @@ private val highContrastDarkColorScheme = darkColorScheme(
     surfaceContainerHighest = surfaceContainerHighestDarkHighContrast
 )
 
+// Tema azul-elétrico personalizado (sempre escuro)
+private val blueScheme = darkColorScheme(
+    primary = Color(0xFF2F6BFF),
+    onPrimary = Color(0xFFFFFFFF),
+    primaryContainer = Color(0xFF1A3F99),
+    onPrimaryContainer = Color(0xFFDDE6FF),
+    secondary = Color(0xFF6EA5FF),
+    onSecondary = Color(0xFF001B4D),
+    secondaryContainer = Color(0xFF14306E),
+    onSecondaryContainer = Color(0xFFDDE6FF),
+    tertiary = Color(0xFF8FB8FF),
+    onTertiary = Color(0xFF00205C),
+    error = Color(0xFFFFB4AB),
+    onError = Color(0xFF690005),
+    background = Color(0xFF070C1C),
+    onBackground = Color(0xFFE6ECFA),
+    surface = Color(0xFF0A1226),
+    onSurface = Color(0xFFE6ECFA),
+    surfaceVariant = Color(0xFF14213F),
+    onSurfaceVariant = Color(0xFF9DB0D6),
+    outline = Color(0xFF4670C8),
+    outlineVariant = Color(0xFF4670C8)
+)
+
 @Immutable
 data class ColorFamily(
     val color: Color,
@@ -271,8 +299,23 @@ fun RuffleTheme(
             if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
         }
 
-        darkTheme -> darkScheme
-        else -> lightScheme
+        else -> blueScheme
+    }
+
+    // Ícones claros nas barras do sistema, porque o fundo é sempre escuro
+    val view = LocalView.current
+    if (!view.isInEditMode) {
+        SideEffect {
+            val window = (view.context as? Activity)?.window
+            if (window != null) {
+                val controller = WindowCompat.getInsetsController(window, view)
+                controller.isAppearanceLightStatusBars = false
+                controller.isAppearanceLightNavigationBars = false
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    window.isNavigationBarContrastEnforced = false
+                }
+            }
+        }
     }
 
     MaterialTheme(
