@@ -16,27 +16,27 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Obter projeto e submódulos
+      - name: Obter projeto
         uses: actions/checkout@v7
         with:
-          submodules: recursive
+          submodules: false
           fetch-depth: 0
 
-      - name: Inicializar submódulos Rust
+      - name: Recuperar dependência Rustls
         run: |
-          git submodule sync --recursive
-          git submodule update --init --recursive
+          mkdir -p vendor
+          rm -rf vendor/rustls-platform-verifier
 
-          echo "Verificando dependência Rustls..."
+          git clone --depth 1 \
+            https://github.com/rustls/rustls-platform-verifier.git \
+            vendor/rustls-platform-verifier
 
           if [ ! -f vendor/rustls-platform-verifier/Cargo.toml ]; then
-            echo "::error::Submódulo vendor/rustls-platform-verifier não foi encontrado."
-            echo "Verificando configuração dos submódulos:"
-            git submodule status --recursive
+            echo "::error::Cargo.toml não encontrado na dependência Rustls."
             exit 1
           fi
 
-          echo "Dependência Rustls encontrada."
+          echo "Rustls recuperado com sucesso."
 
       - name: Instalar Rust e alvo de 32 bits
         run: |
