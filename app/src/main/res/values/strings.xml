@@ -1,9 +1,17 @@
+
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Ruffle Coxi</string>
-    <string name="logo_description">Ruffle Logo</string>
+    <string name="app_name">COXI MAKER</string>
+    <string name="logo_description">COXI MAKER Logo</string>
     <string name="or">or</string>
     <string name="open_url">Open URL</string>
     <string name="select_a_swf">Select a SWF</string>
     <string name="url">URL</string>
     <string name="work_in_progress_warning">This app is a work in progress. Some functionality may not be implemented yet!</string>
+
+    <string name="library_back">Back</string>
+    <string name="about_description">COXI MAKER - Aplicação para abrir e visualizar ficheiros SWF.</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_button">About the app</string>
+    <string name="library_button">Library</string>
 </resources>
