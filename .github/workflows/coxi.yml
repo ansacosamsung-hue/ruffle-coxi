@@ -1,3 +1,4 @@
+
 name: Build Ruffle Coxi
 
 on:
@@ -15,9 +16,27 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v7
+      - name: Obter projeto e submódulos
+        uses: actions/checkout@v7
         with:
-          submodules: true
+          submodules: recursive
+          fetch-depth: 0
+
+      - name: Inicializar submódulos Rust
+        run: |
+          git submodule sync --recursive
+          git submodule update --init --recursive
+
+          echo "Verificando dependência Rustls..."
+
+          if [ ! -f vendor/rustls-platform-verifier/Cargo.toml ]; then
+            echo "::error::Submódulo vendor/rustls-platform-verifier não foi encontrado."
+            echo "Verificando configuração dos submódulos:"
+            git submodule status --recursive
+            exit 1
+          fi
+
+          echo "Dependência Rustls encontrada."
 
       - name: Instalar Rust e alvo de 32 bits
         run: |
@@ -34,8 +53,13 @@ jobs:
 
       - name: Limpar NDKs antigos
         run: |
-          rm -r $ANDROID_NDK_HOME
-          rm -r $ANDROID_NDK_LATEST_HOME
+          if [ -n "$ANDROID_NDK_HOME" ] && [ -d "$ANDROID_NDK_HOME" ]; then
+            rm -rf "$ANDROID_NDK_HOME"
+          fi
+
+          if [ -n "$ANDROID_NDK_LATEST_HOME" ] && [ -d "$ANDROID_NDK_LATEST_HOME" ]; then
+            rm -rf "$ANDROID_NDK_LATEST_HOME"
+          fi
 
       - name: Instalar NDK
         uses: nttld/setup-ndk@v1
@@ -71,3 +95,4 @@ jobs:
         with:
           name: ruffle-coxi-apk
           path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
