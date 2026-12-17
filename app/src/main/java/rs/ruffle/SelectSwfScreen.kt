@@ -1,3 +1,4 @@
+
 package rs.ruffle
 
 import android.content.res.Configuration
@@ -19,9 +20,11 @@ import androidx.compose.foundation.layout.paddingFromBaseline
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentSize
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilledTonalButton
@@ -65,14 +68,18 @@ fun BrandBar() {
             modifier = Modifier
                 .size(280.dp)
                 .background(
-                    Brush.radialGradient(listOf(Color(0x802F6BFF), Color.Transparent)),
+                    Brush.radialGradient(
+                        listOf(Color(0x802F6BFF), Color.Transparent)
+                    ),
                     CircleShape
                 ),
             contentAlignment = Alignment.Center
         ) {
             Image(
                 painter = painterResource(id = R.drawable.minha_foto),
-                contentDescription = stringResource(id = R.string.logo_description),
+                contentDescription = stringResource(
+                    id = R.string.logo_description
+                ),
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
                     .size(170.dp)
@@ -80,6 +87,7 @@ fun BrandBar() {
                     .border(3.dp, Color(0xFF3C82FF), CircleShape)
             )
         }
+
         Text(
             text = stringResource(id = R.string.brand_title),
             color = Color.White,
@@ -87,6 +95,7 @@ fun BrandBar() {
             fontWeight = FontWeight.Bold,
             letterSpacing = 4.sp
         )
+
         Text(
             text = stringResource(id = R.string.brand_subtitle),
             modifier = Modifier.padding(top = 4.dp, bottom = 4.dp),
@@ -96,7 +105,11 @@ fun BrandBar() {
 }
 
 @Composable
-fun SelectSwfRoute(openSwf: (uri: Uri) -> Unit, openLibrary: () -> Unit, openAbout: () -> Unit) {
+fun SelectSwfRoute(
+    openSwf: (uri: Uri) -> Unit,
+    openLibrary: () -> Unit,
+    openAbout: () -> Unit
+) {
     SelectSwfScreen(
         openSwf = openSwf,
         openLibrary = openLibrary,
@@ -115,10 +128,16 @@ fun SelectSwfScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .background(
-                    Brush.verticalGradient(listOf(Color(0xFF040710), Color(0xFF091634)))
+                    Brush.verticalGradient(
+                        listOf(
+                            Color(0xFF040710),
+                            Color(0xFF091634)
+                        )
+                    )
                 )
-                .padding(innerPadding),
-            verticalArrangement = Arrangement.Center
+                .padding(innerPadding)
+                .verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.Top
         ) {
             Column(
                 modifier = Modifier
@@ -127,15 +146,23 @@ fun SelectSwfScreen(
             ) {
                 BrandBar()
             }
+
             Text(
                 modifier = Modifier
                     .align(Alignment.CenterHorizontally)
                     .wrapContentSize(align = Alignment.Center)
                     .padding(horizontal = 8.dp, vertical = 20.dp),
-                text = stringResource(id = R.string.work_in_progress_warning),
+                text = stringResource(
+                    id = R.string.work_in_progress_warning
+                ),
                 textAlign = TextAlign.Center
             )
-            SelectSwfUrlOrFile(openSwf, openLibrary, openAbout)
+
+            SelectSwfUrlOrFile(
+                openSwf = openSwf,
+                openLibrary = openLibrary,
+                openAbout = openAbout
+            )
         }
     }
 }
@@ -146,12 +173,14 @@ private fun SelectSwfUrlOrFile(
     openLibrary: () -> Unit,
     openAbout: () -> Unit
 ) {
-    val urlState by rememberSaveable(stateSaver = UrlStateSaver) {
+    val urlState by rememberSaveable(
+        stateSaver = UrlStateSaver
+    ) {
         mutableStateOf(UrlState())
     }
+
     Column(
-        modifier = Modifier
-            .padding(horizontal = 20.dp)
+        modifier = Modifier.padding(horizontal = 20.dp)
     ) {
         val submitUrl = {
             if (urlState.isValid) {
@@ -160,6 +189,7 @@ private fun SelectSwfUrlOrFile(
                 urlState.enableShowErrors()
             }
         }
+
         OutlinedTextField(
             value = urlState.text,
             onValueChange = { urlState.text = it },
@@ -190,7 +220,10 @@ private fun SelectSwfUrlOrFile(
             ),
             singleLine = true
         )
-        urlState.getError()?.let { error -> TextFieldError(textError = error) }
+
+        urlState.getError()?.let { error ->
+            TextFieldError(textError = error)
+        }
 
         Button(
             onClick = submitUrl,
@@ -221,15 +254,20 @@ private fun SelectSwfUrlOrFile(
                 ),
                 modifier = Modifier.paddingFromBaseline(top = 25.dp)
             )
+
             PickSwfButton(openSwf)
+
             FilledTonalButton(
                 onClick = openLibrary,
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(bottom = 4.dp)
             ) {
-                Text(text = stringResource(id = R.string.library_button))
+                Text(
+                    text = stringResource(id = R.string.library_button)
+                )
             }
+
             TextButton(
                 onClick = openAbout,
                 modifier = Modifier.padding(bottom = 12.dp)
@@ -245,29 +283,26 @@ private fun SelectSwfUrlOrFile(
 
 @Composable
 fun PickSwfButton(onSelect: (uri: Uri) -> Unit) {
-    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) {
+    val launcher = rememberLauncherForActivityResult(
+        ActivityResultContracts.GetContent()
+    ) {
         if (it != null) {
             onSelect(it)
         }
     }
 
     OutlinedButton(
-        colors = ButtonDefaults.outlinedButtonColors(contentColor = Color(0xFFAFC8FF)),
+        colors = ButtonDefaults.outlinedButtonColors(
+            contentColor = Color(0xFFAFC8FF)
+        ),
         onClick = {
-            launcher.launch(
-                // Ideally "application/x-shockwave-flash" would be
-                // used here, but Android doesn't recognize many
-                // downloaded .swf files as such for some reason... :/
-                "*/*"
-            )
+            launcher.launch("*/*")
         },
         modifier = Modifier
             .width(320.dp)
             .padding(top = 20.dp, bottom = 24.dp)
             .fillMaxWidth()
             .wrapContentSize(align = Alignment.Center)
-            .width(320.dp)
-
     ) {
         Text(text = stringResource(id = R.string.select_a_swf))
     }
@@ -277,6 +312,7 @@ fun PickSwfButton(onSelect: (uri: Uri) -> Unit) {
 fun TextFieldError(textError: String) {
     Row(modifier = Modifier.fillMaxWidth()) {
         Spacer(modifier = Modifier.width(16.dp))
+
         Text(
             text = textError,
             modifier = Modifier.fillMaxWidth(),
@@ -285,8 +321,14 @@ fun TextFieldError(textError: String) {
     }
 }
 
-@Preview(name = "Select SWF - Light", uiMode = Configuration.UI_MODE_NIGHT_NO)
-@Preview(name = "Select SWF - Dark", uiMode = Configuration.UI_MODE_NIGHT_YES)
+@Preview(
+    name = "Select SWF - Light",
+    uiMode = Configuration.UI_MODE_NIGHT_NO
+)
+@Preview(
+    name = "Select SWF - Dark",
+    uiMode = Configuration.UI_MODE_NIGHT_YES
+)
 @Composable
 fun SelectSwfScreenPreview() {
     RuffleTheme {
