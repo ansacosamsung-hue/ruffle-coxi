@@ -56,15 +56,22 @@ private val librarySections = listOf(
     SwfSection(
         "Micrómetros",
         listOf(
+            SwfItem("Micrómetro · milímetro (0,01 mm)", "micrometro-milimetro-centesimal.swf"),
+            SwfItem(
+                "Micrómetro · milímetro (0,01 mm) · formação do valor",
+                "micrometro-milimetro-centesimo-formacao-valor.swf"
+            ),
             SwfItem("Micrómetro · milímetro (0,001 mm)", "micrometro-milimetro-milesimal.swf"),
             SwfItem(
                 "Micrómetro · milímetro (0,001 mm) · formação do valor",
                 "micrometro-milimetro-milesimo-formacao-valor.swf"
             ),
+            SwfItem("Micrómetro · polegada (0,001 pol)", "micrometro-polegada-milesimal.swf"),
             SwfItem(
-                "Micrómetro · polegada (0,0001 pol)",
-                "micrometro-polegada-decimo-milesimo.swf"
+                "Micrómetro · polegada (0,001 pol) · formação do valor",
+                "micrometro-polegada-milesimal-formacao-valor.swf"
             ),
+            SwfItem("Micrómetro · polegada (0,0001 pol)", "micrometro-polegada-decimo-milesimo.swf"),
             SwfItem(
                 "Micrómetro · polegada (0,0001 pol) · formação do valor",
                 "micrometro-polegada-decimo-milesimo-formacao-valor.swf"
@@ -82,6 +89,26 @@ private val librarySections = listOf(
     SwfSection(
         "Autoavaliação",
         listOf(
+            SwfItem(
+                "Paquímetro nónio · milímetro (0,02 mm)",
+                "autoavaliacao-paquimetro-nonio-vernier-milimetro-02.swf"
+            ),
+            SwfItem(
+                "Paquímetro nónio · milímetro (0,05 mm)",
+                "autoavaliacao-paquimetro-nonio-vernier-milimetro-05.swf"
+            ),
+            SwfItem(
+                "Paquímetro nónio · polegada fracionária",
+                "autoavaliacao-paquimetro-nonio-vernier-polegada-fracionaria.swf"
+            ),
+            SwfItem(
+                "Paquímetro nónio · polegada (0,001 pol)",
+                "autoavaliacao-paquimetro-nonio-vernier-polegada-milesimal.swf"
+            ),
+            SwfItem(
+                "Paquímetro de relógio · polegada fracionária",
+                "autoavaliacao-paquimetro-relogio-polegada-fracionaria.swf"
+            ),
             SwfItem(
                 "Micrómetro · milímetro (0,01 mm)",
                 "autoavaliacao-micrometro-milimetro-centesimal_1.swf"
