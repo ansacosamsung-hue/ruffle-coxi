@@ -24,6 +24,7 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -94,14 +95,15 @@ fun BrandBar() {
 }
 
 @Composable
-fun SelectSwfRoute(openSwf: (uri: Uri) -> Unit) {
+fun SelectSwfRoute(openSwf: (uri: Uri) -> Unit, openLibrary: () -> Unit) {
     SelectSwfScreen(
-        openSwf = openSwf
+        openSwf = openSwf,
+        openLibrary = openLibrary
     )
 }
 
 @Composable
-fun SelectSwfScreen(openSwf: (uri: Uri) -> Unit) {
+fun SelectSwfScreen(openSwf: (uri: Uri) -> Unit, openLibrary: () -> Unit = {}) {
     Scaffold { innerPadding ->
         Column(
             modifier = Modifier
@@ -127,13 +129,13 @@ fun SelectSwfScreen(openSwf: (uri: Uri) -> Unit) {
                 text = stringResource(id = R.string.work_in_progress_warning),
                 textAlign = TextAlign.Center
             )
-            SelectSwfUrlOrFile(openSwf)
+            SelectSwfUrlOrFile(openSwf, openLibrary)
         }
     }
 }
 
 @Composable
-private fun SelectSwfUrlOrFile(openSwf: (uri: Uri) -> Unit) {
+private fun SelectSwfUrlOrFile(openSwf: (uri: Uri) -> Unit, openLibrary: () -> Unit) {
     val urlState by rememberSaveable(stateSaver = UrlStateSaver) {
         mutableStateOf(UrlState())
     }
@@ -210,6 +212,14 @@ private fun SelectSwfUrlOrFile(openSwf: (uri: Uri) -> Unit) {
                 modifier = Modifier.paddingFromBaseline(top = 25.dp)
             )
             PickSwfButton(openSwf)
+            FilledTonalButton(
+                onClick = openLibrary,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(bottom = 24.dp)
+            ) {
+                Text(text = stringResource(id = R.string.library_button))
+            }
         }
     }
 }
