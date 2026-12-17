@@ -31,6 +31,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -95,15 +96,20 @@ fun BrandBar() {
 }
 
 @Composable
-fun SelectSwfRoute(openSwf: (uri: Uri) -> Unit, openLibrary: () -> Unit) {
+fun SelectSwfRoute(openSwf: (uri: Uri) -> Unit, openLibrary: () -> Unit, openAbout: () -> Unit) {
     SelectSwfScreen(
         openSwf = openSwf,
-        openLibrary = openLibrary
+        openLibrary = openLibrary,
+        openAbout = openAbout
     )
 }
 
 @Composable
-fun SelectSwfScreen(openSwf: (uri: Uri) -> Unit, openLibrary: () -> Unit = {}) {
+fun SelectSwfScreen(
+    openSwf: (uri: Uri) -> Unit,
+    openLibrary: () -> Unit = {},
+    openAbout: () -> Unit = {}
+) {
     Scaffold { innerPadding ->
         Column(
             modifier = Modifier
@@ -129,13 +135,17 @@ fun SelectSwfScreen(openSwf: (uri: Uri) -> Unit, openLibrary: () -> Unit = {}) {
                 text = stringResource(id = R.string.work_in_progress_warning),
                 textAlign = TextAlign.Center
             )
-            SelectSwfUrlOrFile(openSwf, openLibrary)
+            SelectSwfUrlOrFile(openSwf, openLibrary, openAbout)
         }
     }
 }
 
 @Composable
-private fun SelectSwfUrlOrFile(openSwf: (uri: Uri) -> Unit, openLibrary: () -> Unit) {
+private fun SelectSwfUrlOrFile(
+    openSwf: (uri: Uri) -> Unit,
+    openLibrary: () -> Unit,
+    openAbout: () -> Unit
+) {
     val urlState by rememberSaveable(stateSaver = UrlStateSaver) {
         mutableStateOf(UrlState())
     }
@@ -216,9 +226,18 @@ private fun SelectSwfUrlOrFile(openSwf: (uri: Uri) -> Unit, openLibrary: () -> U
                 onClick = openLibrary,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(bottom = 24.dp)
+                    .padding(bottom = 4.dp)
             ) {
                 Text(text = stringResource(id = R.string.library_button))
+            }
+            TextButton(
+                onClick = openAbout,
+                modifier = Modifier.padding(bottom = 12.dp)
+            ) {
+                Text(
+                    text = stringResource(id = R.string.about_button),
+                    color = Color(0xFF6EA5FF)
+                )
             }
         }
     }
