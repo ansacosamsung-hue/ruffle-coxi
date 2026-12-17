@@ -1,0 +1,8 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Ecrã de abertura (Android 12+): logo C com ponta de marcador sobre fundo escuro -->
+    <style name="Theme.Ruffle" parent="Theme.AppCompat.Light.DarkActionBar">
+        <item name="android:windowBackground">#FF040710</item>
+        <item name="android:windowSplashScreenBackground">#FF040710</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+    </style>
+</resources>
