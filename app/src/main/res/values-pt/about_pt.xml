@@ -1,0 +1,5 @@
+<resources>
+    <string name="about_button">Sobre</string>
+    <string name="about_description">Versão personalizada do Ruffle, o emulador de Flash de código aberto, com uma biblioteca de simuladores de metrologia.</string>
+    <string name="about_version">Versão %1$s</string>
+</resources>
