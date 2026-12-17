@@ -1,0 +1,5 @@
+<resources>
+    <string name="library_button">Simulator library</string>
+    <string name="library_title">Library</string>
+    <string name="library_back">Back</string>
+</resources>
