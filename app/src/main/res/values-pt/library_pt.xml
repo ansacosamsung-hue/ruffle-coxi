@@ -1,0 +1,5 @@
+<resources>
+    <string name="library_button">Biblioteca de simuladores</string>
+    <string name="library_title">Biblioteca</string>
+    <string name="library_back">Voltar</string>
+</resources>
