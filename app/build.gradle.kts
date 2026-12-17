@@ -41,6 +41,17 @@ android {
     }
 
     signingConfigs {
+        // Chave fixa para as compilações debug: cada APK nova atualiza a anterior sem desinstalar
+        val coxiDebugKey = file("coximarker-debug.keystore")
+        if (coxiDebugKey.exists()) {
+            getByName("debug") {
+                storeFile = coxiDebugKey
+                storePassword = "android"
+                keyAlias = "androiddebugkey"
+                keyPassword = "android"
+            }
+        }
+
         val keyFile = file("androidkey.jks")
         val storePasswordVal = System.getenv("SIGNING_STORE_PASSWORD")
         if (keyFile.exists() && storePasswordVal != null && storePasswordVal.isNotEmpty()) {
