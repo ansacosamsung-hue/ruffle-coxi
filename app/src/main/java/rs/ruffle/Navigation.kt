@@ -9,6 +9,7 @@ import androidx.navigation.compose.rememberNavController
 
 object Destinations {
     const val SELECT_SWF_ROUTE = "select"
+    const val LIBRARY_ROUTE = "library"
 }
 
 @Composable
@@ -22,7 +23,14 @@ fun RuffleNavHost(
     ) {
         composable(Destinations.SELECT_SWF_ROUTE) {
             SelectSwfRoute(
-                openSwf = openSwf
+                openSwf = openSwf,
+                openLibrary = { navController.navigate(Destinations.LIBRARY_ROUTE) }
+            )
+        }
+        composable(Destinations.LIBRARY_ROUTE) {
+            LibraryScreen(
+                openSwf = openSwf,
+                onBack = { navController.popBackStack() }
             )
         }
     }

@@ -33,6 +33,13 @@ class PlayerActivity : GameActivity() {
     private val swfBytes: ByteArray?
         get() {
             val uri = intent.data
+            val assetPath = uri?.path
+            if (uri?.scheme == "asset" && assetPath != null) {
+                try {
+                    assets.open(assetPath.removePrefix("/")).use { return it.readBytes() }
+                } catch (ignored: IOException) {
+                }
+            }
             if (uri?.scheme == "content") {
                 try {
                     contentResolver.openInputStream(uri).use { inputStream ->
