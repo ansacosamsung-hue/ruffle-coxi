@@ -6,6 +6,10 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import rs.ruffle.ui.theme.RuffleTheme
 
 class MainActivity : ComponentActivity() {
@@ -15,7 +19,14 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             RuffleTheme {
-                RuffleNavHost(openSwf = { openSwf(it) })
+                var activated by remember {
+                    mutableStateOf(Activation.isActivated(this@MainActivity))
+                }
+                if (activated) {
+                    RuffleNavHost(openSwf = { openSwf(it) })
+                } else {
+                    ActivationScreen(onActivated = { activated = true })
+                }
             }
         }
     }
