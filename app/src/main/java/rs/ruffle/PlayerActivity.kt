@@ -235,6 +235,11 @@ class PlayerActivity : GameActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // Sem ativação não se abre nenhum simulador: volta ao ecrã de ativação
+        if (!Activation.isActivated(this)) {
+            startActivity(Intent(this, MainActivity::class.java))
+            finish()
+        }
         nativeInit { message ->
             Log.e("ruffle", "Handling panic: $message")
             startActivity(
